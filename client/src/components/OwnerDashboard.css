@@ -1,0 +1,486 @@
+/* Owner Dashboard */
+.owner-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Grocery shop banner (~1/4 of visible area) */
+.shop-banner {
+  width: 100%;
+  height: 22vh;
+  min-height: 120px;
+  max-height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+}
+
+.shop-banner__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Main three-column row */
+.owner-dashboard__main-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.95fr) minmax(300px, 1.2fr) minmax(280px, 1.05fr);
+  gap: 12px;
+  align-items: stretch;
+  flex: 1;
+  min-height: 280px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  border: 1px solid #eef2f7;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel__header--compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.panel__header h2 {
+  font-size: 0.95rem;
+  color: #0f172a;
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* Month selector — one control for all summary cards */
+.month-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.month-selector__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.month-selector__control {
+  appearance: none;
+  border: 1px solid #dbe3ee;
+  background: #f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 26px 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  max-width: 150px;
+}
+
+.month-selector__control:focus-visible {
+  outline: 2px solid #14b8a6;
+  outline-offset: 1px;
+}
+
+/* Summary cards — compact 2x2 */
+.summary-panel {
+  min-width: 0;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+}
+
+.summary-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid #eef2f7;
+  border-top: 3px solid #0f766e;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  justify-content: center;
+  min-height: 78px;
+}
+
+.summary-card--profit {
+  border-top-color: #0f766e;
+}
+
+.summary-card--monthly {
+  border-top-color: #2563eb;
+}
+
+.summary-card--sales {
+  border-top-color: #d97706;
+}
+
+.summary-card--revenue {
+  border-top-color: #7c3aed;
+}
+
+.summary-card__label {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.summary-card__value {
+  font-size: 1.12rem;
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.summary-card__change {
+  color: #059669;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* Stock Updates */
+.stock-updates {
+  min-width: 0;
+}
+
+.stock-table-wrap {
+  overflow: auto;
+  flex: 1;
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 400px;
+}
+
+.stock-table th,
+.stock-table td {
+  text-align: left;
+  padding: 7px 6px;
+  border-bottom: 1px solid #eef2f7;
+  font-size: 0.78rem;
+  vertical-align: middle;
+}
+
+.stock-table th {
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  z-index: 1;
+}
+
+.stock-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.activity-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.activity-badge--added {
+  background-color: #ecfdf5;
+  color: #047857;
+}
+
+.activity-badge--increased {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.activity-badge--decreased {
+  background-color: #fff7ed;
+  color: #c2410c;
+}
+
+.activity-badge--sold {
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+
+.quantity {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quantity--added,
+.quantity--increased {
+  color: #047857;
+}
+
+.quantity--decreased,
+.quantity--sold {
+  color: #b91c1c;
+}
+
+/* Weekly Sales */
+.sales-overview {
+  min-width: 0;
+}
+
+.sales-header {
+  flex-wrap: wrap;
+}
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.week-nav__btn {
+  border: 1px solid #dbe3ee;
+  background: #ffffff;
+  border-radius: 6px;
+  color: #0f172a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 9px;
+  min-width: 44px;
+}
+
+.week-nav__btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.week-nav__range {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.sales-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  flex: 1;
+  min-height: 170px;
+  padding-top: 2px;
+}
+
+.sales-chart__bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sales-chart__value {
+  font-size: 0.66rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.sales-chart__track {
+  width: 100%;
+  max-width: 34px;
+  height: 130px;
+  display: flex;
+  align-items: flex-end;
+  background-color: #f1f5f9;
+  border-radius: 8px 8px 4px 4px;
+  overflow: hidden;
+}
+
+.sales-chart__bar {
+  width: 100%;
+  background: linear-gradient(180deg, #2dd4bf 0%, #0f766e 100%);
+  border-radius: 8px 8px 4px 4px;
+  min-height: 8px;
+  transition: height 0.25s ease;
+}
+
+.sales-chart__label {
+  font-size: 0.62rem;
+  color: #334155;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+/* Low Stock — compact row below main sections */
+.low-stock {
+  flex-shrink: 0;
+  padding: 10px 12px;
+}
+
+.low-stock .panel__header--compact {
+  margin-bottom: 8px;
+}
+
+.low-stock__view-all {
+  color: #0f766e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.low-stock__view-all:hover {
+  text-decoration: underline;
+}
+
+.low-stock-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.low-stock-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.low-stock-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.low-stock-item__info strong {
+  color: #0f172a;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.low-stock-item__info span {
+  color: #64748b;
+  font-size: 0.68rem;
+}
+
+.low-stock-item__qty {
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .owner-dashboard__main-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-panel {
+    grid-column: 1 / -1;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .low-stock-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .owner-dashboard__main-row {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shop-banner {
+    height: 20vh;
+  }
+
+  .low-stock-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .month-selector {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .month-selector__control {
+    max-width: none;
+    flex: 1;
+  }
+
+  .sales-chart {
+    min-height: 150px;
+  }
+
+  .sales-chart__track {
+    height: 100px;
+    max-width: 24px;
+  }
+
+  .low-stock-list {
+    grid-template-columns: 1fr;
+  }
+
+  .week-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .week-nav__range {
+    font-size: 0.65rem;
+  }
+}

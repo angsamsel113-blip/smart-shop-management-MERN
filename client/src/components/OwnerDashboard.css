@@ -128,16 +128,20 @@
   border-top-color: #0f766e;
 }
 
-.summary-card--monthly {
-  border-top-color: #2563eb;
-}
-
 .summary-card--sales {
   border-top-color: #d97706;
 }
 
 .summary-card--revenue {
-  border-top-color: #7c3aed;
+  border-top-color: #2563eb;
+}
+
+.summary-card--loss {
+  border-top-color: #dc2626;
+}
+
+.summary-card--loss .summary-card__change {
+  color: #b91c1c;
 }
 
 .summary-card__label {

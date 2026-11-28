@@ -38,6 +38,8 @@ function OwnerProductsPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
+  const[isAddingExistingProduct,setIsAddingExistingProduct]= useState(false)
+  const[selectedExistingProductId,setSelectedExistingProductId]= useState(null)
   const [formData, setFormData] = useState(createEmptyProductForm())
   const [formError, setFormError] = useState('')
 
@@ -56,6 +58,14 @@ function OwnerProductsPage() {
         product.category.toLowerCase().includes(query),
     )
   }, [products, activeSearch])
+  const suggestedProducts = useMemo(() =>{
+    const query=formData.name.trim().toLowerCase()
+    if(!query || !formData.category){
+      return[]
+    }
+    return products.filter((product) => product.name.toLowerCase().includes(query) && 
+  product.category=== formData.category,)
+  }, [products,formData.name,formData.category])
 
   const isEditing = editingId !== null
 
@@ -84,6 +94,19 @@ function OwnerProductsPage() {
     setFormData(createEmptyProductForm())
     setFormError('')
   }
+  function handleSelectProduct(product){
+    setFormData((current) => ({
+      ...current,
+      name:product.name,
+      category:product.category,
+      sellingPrice: String(product.sellingPrice),
+      
+    }))
+    setSelectedExistingProductId(product.id)
+    setIsAddingExistingProduct(true)
+    
+  }
+
 
   function handleFormChange(event) {
     const { name, value } = event.target
@@ -110,6 +133,21 @@ function OwnerProductsPage() {
 
     if (Number.isNaN(quantity) || quantity < 0 || !Number.isInteger(quantity)) {
       setFormError('Enter a valid whole-number quantity.')
+      return
+    }
+    
+    if (isAddingExistingProduct) {
+      setProducts((current) =>
+        current.map((product) =>
+          product.id === selectedExistingProductId
+            ? { ...product, quantity: product.quantity + quantity }
+            : product,
+
+        ),
+      )
+    
+    
+      closeModal()
       return
     }
 
@@ -279,6 +317,25 @@ function OwnerProductsPage() {
                   placeholder="Enter product name"
                 />
               </label>
+              {formData.name.trim() && (
+  <div className="product-suggestions">
+    {suggestedProducts.length === 0 ? (
+      <div className="product-suggestion-item">
+        No existing product found
+      </div>
+    ) : (
+      suggestedProducts.map((product) => (
+        <div
+          key={product.id}
+          className="product-suggestion-item"
+          onClick={() => handleSelectProduct(product)}
+        >
+          {product.name} (Existing product)
+        </div>
+      ))
+    )}
+  </div>
+)}
 
               <label className="products-modal__field">
                 <span>Selling Price (₹)</span>

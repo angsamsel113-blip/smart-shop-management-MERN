@@ -101,6 +101,6 @@ export function createEmptyProductForm() {
     name: '',
     category: '',
     sellingPrice: '',
-    quantity: '',
+    
   }
 }

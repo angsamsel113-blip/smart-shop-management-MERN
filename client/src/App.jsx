@@ -15,9 +15,12 @@ import OwnerStockReportPage from './pages/owner/OwnerStockReportPage'
 import StaffBillingPage from './pages/staff/StaffBillingPage'
 import StaffDashboardPage from './pages/staff/StaffDashboardPage'
 import StaffSalesHistoryPage from './pages/staff/StaffSalesHistoryPage'
+import { ProductProvider } from './context/ProductContext'
+
 
 function App() {
   return (
+    <ProductProvider>
     <Routes>
       <Route path="/" element={<Navigate to="/owner/dashboard" replace />} />
 
@@ -33,6 +36,7 @@ function App() {
         <Route path="settings" element={<OwnerSettingsPage />} />
         <Route path="low-stock" element={<OwnerLowStockPage />} />
       </Route>
+      
 
       <Route path="/staff" element={<StaffLayout />}>
         <Route index element={<Navigate to="dashboard" replace />} />
@@ -44,6 +48,8 @@ function App() {
       <Route path="/logout" element={<LogoutPage />} />
       <Route path="*" element={<Navigate to="/owner/dashboard" replace />} />
     </Routes>
+    </ProductProvider>
+    
   )
 }
 

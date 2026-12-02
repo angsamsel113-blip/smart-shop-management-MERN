@@ -1,0 +1,146 @@
+
+.categories-page {
+    width: 100%;
+  }
+  
+
+  .categories-page .section-header {
+    text-align: center;
+    margin-bottom: 1.7rem;
+    padding-bottom: 7px;
+  }
+  
+  
+  .categories-page .section-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1.5rem;
+  }
+  
+  
+  .categories-page .section-toolbar .btn--primary {
+    background: #0d9488;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  
+  .categories-page__form {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 24px;
+  }
+  
+  
+  .categories-page__form .panel {
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+    border-radius: 10px;
+  }
+  
+  
+  .categories-page__form h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  
+
+  .categories-page__form label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  
+  .categories-page__form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+  
+  .categories-page__form input:focus {
+    border-color: #ca6411;
+    outline: none;
+  }
+
+  .categories-page__form button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .categories-page__form button + button {
+    margin-left: 0.8rem;
+  }
+  
+  
+  .categories-page__form .btn--primary {
+    background: #0a5f58;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+  }
+
+  .categories-page__form .btn:not(.btn--primary) {
+    background: #64748b;
+    color: #ffffff;
+    border: 1px solid #64748b;
+  }
+  
+  .categories-page__form .btn:not(.btn--primary):hover {
+    background: #475569;
+  }
+  
+  
+  .categories-page .section-table {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .categories-page .section-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  
+  .categories-page .section-table thead {
+    background: #e0e7ff;
+    color: #311614;
+  }
+  
+  .categories-page .section-table th {
+    font-weight: 600;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  
+  
+  .categories-page .section-table tbody tr {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .categories-page .section-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  
+  .categories-page .section-table tbody tr:hover {
+    background: #eff6ff;
+  }
+  
+  
+  .categories-page .section-table td {
+    padding: 14px 16px;
+    text-align: left;
+    color: #211a31;
+  }

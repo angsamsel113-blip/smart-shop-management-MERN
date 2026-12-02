@@ -8,9 +8,8 @@ import OwnerCategoriesPage from './pages/owner/OwnerCategoriesPage'
 import OwnerInventoryPage from './pages/owner/OwnerInventoryPage'
 import OwnerLowStockPage from './pages/owner/OwnerLowStockPage'
 import OwnerProductsPage from './pages/owner/OwnerProductsPage'
-import OwnerSalesPage from './pages/owner/OwnerSalesPage'
+
 import OwnerSalesReportPage from './pages/owner/OwnerSalesReportPage'
-import OwnerSettingsPage from './pages/owner/OwnerSettingsPage'
 import OwnerStockReportPage from './pages/owner/OwnerStockReportPage'
 import StaffBillingPage from './pages/staff/StaffBillingPage'
 import StaffDashboardPage from './pages/staff/StaffDashboardPage'
@@ -29,11 +28,10 @@ function App() {
         <Route path="dashboard" element={<OwnerDashboard />} />
         <Route path="products" element={<OwnerProductsPage />} />
         <Route path="inventory" element={<OwnerInventoryPage />} />
-        <Route path="sales" element={<OwnerSalesPage />} />
+        
         <Route path="sales-report" element={<OwnerSalesReportPage />} />
         <Route path="stock-report" element={<OwnerStockReportPage />} />
         <Route path="categories" element={<OwnerCategoriesPage />} />
-        <Route path="settings" element={<OwnerSettingsPage />} />
         <Route path="low-stock" element={<OwnerLowStockPage />} />
       </Route>
       

@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useContext, useMemo, useState } from 'react'
 import {
-  PRODUCT_CATEGORIES,
+  
   createEmptyProductForm,
   formatPrice,
-  initialProducts,
+  
 } from '../../data/productsData'
+import { ProductContext } from '../../context/ProductContext'
 import './OwnerProductsPage.css'
 
 function escapeRegExp(value) {
@@ -34,7 +35,7 @@ function highlightMatch(text, query) {
 }
 
 function OwnerProductsPage() {
-  const [products, setProducts] = useState(initialProducts)
+  const {products, setProducts,categories} = useContext(ProductContext)
   const [searchQuery, setSearchQuery] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
@@ -299,11 +300,11 @@ function OwnerProductsPage() {
                   onChange={handleFormChange}
                 >
                   <option value="">Select Category</option>
-                  {PRODUCT_CATEGORIES.map((category) => (
-                    <option key={category} value={category}>
-                      {category}
-                    </option>
-                  ))}
+                  {categories.map((category) => (
+               <option key={category} value={category}>
+                  {category}
+                </option>
+               ))}
                 </select>
               </label>
 

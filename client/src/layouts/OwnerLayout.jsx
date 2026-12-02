@@ -4,11 +4,10 @@ const ownerLinks = [
   { to: '/owner/dashboard', label: 'Dashboard' },
   { to: '/owner/products', label: 'Products' },
   { to: '/owner/inventory', label: 'Inventory' },
-  { to: '/owner/sales', label: 'Sales' },
+  
   { to: '/owner/sales-report', label: 'Sales Report' },
   { to: '/owner/stock-report', label: 'Stock Report' },
   { to: '/owner/categories', label: 'Categories' },
-  { to: '/owner/settings', label: 'Settings' },
   { to: '/logout', label: 'Logout' },
 ]
 

@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import {useContext, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import groceryBanner from '../assets/grocery-shop-banner.jpg'
 import {
   LOW_STOCK_PREVIEW_LIMIT,
   lowStockProducts,
 } from '../data/lowStockData'
+import { ProductContext } from '../context/ProductContext'
 import './OwnerDashboard.css'
 
 const MONTH_OPTIONS = [
@@ -177,6 +178,8 @@ function buildWeekSales(weekOffset) {
 }
 
 function OwnerDashboard() {
+  const {products } = useContext(ProductContext)
+  console.log("Dashboard products:",products)
   const [selectedMonth, setSelectedMonth] = useState('2026-11')
   const [weekOffset, setWeekOffset] = useState(0)
 
@@ -220,7 +223,9 @@ function OwnerDashboard() {
   const maxSales = Math.max(...weeklySales.map((item) => item.sales))
   const weekStart = weeklySales[0].date
   const weekEnd = weeklySales[6].date
-  const lowStockPreview = lowStockProducts.slice(0, LOW_STOCK_PREVIEW_LIMIT)
+  const lowStockPreview = products
+  .filter((product) => product.quantity > 0 && product.quantity <= 5)
+  .slice(0, LOW_STOCK_PREVIEW_LIMIT)
 
   return (
     <div className="owner-dashboard">
@@ -357,10 +362,10 @@ function OwnerDashboard() {
           {lowStockPreview.map((item) => (
             <li key={item.id} className="low-stock-item">
               <div className="low-stock-item__info">
-                <strong>{item.product}</strong>
-                <span>Min {item.threshold}</span>
+                <strong>{item.name}</strong>
+                <span>Min 5</span>
               </div>
-              <span className="low-stock-item__qty">{item.stock} left</span>
+              <span className="low-stock-item__qty">{item.quantity} left</span>
             </li>
           ))}
         </ul>

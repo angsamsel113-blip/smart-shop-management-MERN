@@ -1,0 +1,42 @@
+.sales-report-page {
+    width: 100%;
+  }
+  
+  .sales-report-page .section-header {
+    text-align: center;
+    margin-bottom: 1.7rem;
+    padding-bottom: 7px;
+  }
+  
+  .sales-report-page .section-table {
+    border-radius: 10px;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .sales-report-page .section-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .sales-report-page .section-table thead {
+    background: #e0e7ff;
+    color: #311614;
+  }
+  
+  .sales-report-page .section-table th {
+    font-weight: 600;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  
+  .sales-report-page .section-table tbody tr {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .sales-report-page .section-table td {
+    padding: 14px 16px;
+    text-align: left;
+    color: #211a31;
+  }

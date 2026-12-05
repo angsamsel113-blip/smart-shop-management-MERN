@@ -19,10 +19,11 @@ export const ProductContext = createContext()
 export function ProductProvider({ children }) {
   const [products, setProducts] = useState(initialProducts)
   const [categories, setCategories] = useState(initialCategories)
+  const [sales, setSales] = useState([])
 
   return (
     <ProductContext.Provider
-      value={{ products, setProducts, categories, setCategories }}
+      value={{ products, setProducts, categories, setCategories, sales, setSales }}
     >
       {children}
     </ProductContext.Provider>

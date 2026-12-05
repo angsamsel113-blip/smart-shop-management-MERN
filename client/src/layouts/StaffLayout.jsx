@@ -29,10 +29,10 @@ function StaffLayout() {
         </nav>
       </aside>
 
-      <main className="main-content">
+      <main className="main-content main-content--staff">
         <header className="topbar topbar--staff">
           <div className="topbar__center">
-            <h1 className="topbar__title">Staff Workspace</h1>
+            
           </div>
         </header>
 

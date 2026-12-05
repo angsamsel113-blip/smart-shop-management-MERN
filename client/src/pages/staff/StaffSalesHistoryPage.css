@@ -1,0 +1,133 @@
+/* Sales History Page */
+
+.staff-sales-history {
+    width: 100%;
+    min-height: 100%;
+    padding: 27px;
+    color: #26352d;
+  }
+  
+  .staff-sales-history__header {
+    margin-bottom: 25px;
+    
+  }
+  
+  .staff-sales-history__header h1 {
+    display: flex;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 750;
+    color: #245c45;
+    margin: 0 0 6px;
+  }
+  
+  .staff-sales-history__header p {
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    color: #68776e;
+    margin: 0;
+  }
+  
+  /* Content */
+  
+  .staff-sales-history__content {
+    background: #fff;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+  }
+  
+  /* Search and Date Filter */
+  
+  .staff-sales-history__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+  }
+  
+  .staff-sales-history__toolbar input {
+    padding: 11px 13px;
+    border: 1px solid #d5ddd8;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+  }
+  
+  .staff-sales-history__toolbar input[type="text"] {
+    width: 65%;
+  }
+  
+  .staff-sales-history__toolbar input[type="date"] {
+    width: 35%;
+  }
+  
+  .staff-sales-history__toolbar input:focus {
+    border-color: #245c45;
+    box-shadow: 0 0 0 2px rgba(36, 92, 69, 0.1);
+  }
+  
+  /* Table */
+  
+  .staff-sales-history__table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .staff-sales-history__table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+  }
+  
+  .staff-sales-history__table-wrapper th,
+  .staff-sales-history__table-wrapper td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8eee9;
+    font-size: 14px;
+  }
+  
+  .staff-sales-history__table-wrapper th {
+    background: #f1f5f2;
+    color: #245c45;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  
+  .staff-sales-history__table-wrapper td {
+    color: #46564c;
+  }
+  
+  .staff-sales-history__table-wrapper tbody tr:hover {
+    background: #f8faf8;
+  }
+  
+  .staff-sales-history__table-wrapper tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 768px) {
+    .staff-sales-history {
+      padding: 18px;
+    }
+  
+    .staff-sales-history__content {
+      padding: 15px;
+    }
+  
+    .staff-sales-history__toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .staff-sales-history__toolbar input[type="text"],
+    .staff-sales-history__toolbar input[type="date"] {
+      width: 100%;
+    }
+  }

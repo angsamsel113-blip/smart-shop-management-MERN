@@ -1,7 +1,91 @@
 import { useContext, useMemo, useState } from 'react'
+import { jsPDF } from 'jspdf'
 import { ProductContext } from '../../context/ProductContext'
 import groceryBanner from '../../assets/grocery-shop-banner.jpg'
 import './StaffBillingPage.css'
+
+function downloadInvoicePdf(sale) {
+  const doc = new jsPDF()
+  const left = 14
+  let y = 18
+
+  doc.setFont('helvetica', 'bold')
+  doc.setFontSize(18)
+  doc.text(sale.shopName, left, y)
+
+  y += 10
+  doc.setFontSize(12)
+  doc.text('Invoice', left, y)
+
+  y += 12
+  doc.setFont('helvetica', 'normal')
+  doc.setFontSize(11)
+  doc.text(`Invoice ID: ${sale.invoiceId}`, left, y)
+  y += 7
+  doc.text(`Date: ${sale.date}`, left, y)
+  y += 7
+  doc.text(`Time: ${sale.time}`, left, y)
+
+  y += 12
+  doc.setFont('helvetica', 'bold')
+  doc.text('Customer Details', left, y)
+  y += 7
+  doc.setFont('helvetica', 'normal')
+  doc.text(`Name: ${sale.customerName}`, left, y)
+  y += 7
+  doc.text(`Phone: ${sale.customerPhone || 'Not provided'}`, left, y)
+
+  y += 12
+  doc.setFont('helvetica', 'bold')
+  doc.text('Purchased Items', left, y)
+  y += 8
+
+  const colProduct = left
+  const colQty = 95
+  const colPrice = 120
+  const colTotal = 155
+
+  doc.setFontSize(10)
+  doc.text('Product', colProduct, y)
+  doc.text('Qty', colQty, y)
+  doc.text('Unit Price', colPrice, y)
+  doc.text('Total', colTotal, y)
+  y += 3
+  doc.setLineWidth(0.3)
+  doc.line(left, y, 196, y)
+  y += 7
+
+  doc.setFont('helvetica', 'normal')
+  sale.items.forEach((item) => {
+    const lineTotal = item.sellingPrice * item.quantity
+    const productLines = doc.splitTextToSize(item.name, 70)
+
+    if (y + productLines.length * 6 > 280) {
+      doc.addPage()
+      y = 20
+    }
+
+    doc.text(productLines, colProduct, y)
+    doc.text(String(item.quantity), colQty, y)
+    doc.text(`Rs ${Number(item.sellingPrice).toFixed(2)}`, colPrice, y)
+    doc.text(`Rs ${lineTotal.toFixed(2)}`, colTotal, y)
+    y += Math.max(productLines.length * 6, 8)
+  })
+
+  y += 4
+  doc.line(left, y, 196, y)
+  y += 10
+
+  doc.setFont('helvetica', 'bold')
+  doc.setFontSize(12)
+  doc.text(`Total Amount: Rs ${Number(sale.totalAmount).toFixed(2)}`, left, y)
+  y += 8
+  doc.setFont('helvetica', 'normal')
+  doc.setFontSize(11)
+  doc.text(`Payment Method: ${sale.paymentMethod}`, left, y)
+
+  doc.save(`${sale.invoiceId}.pdf`)
+}
 
 function StaffBillingPage() {
   const { products, categories, setSales } = useContext(ProductContext)
@@ -10,10 +94,10 @@ function StaffBillingPage() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cart, setCart] = useState([])
   const [customerName, setCustomerName] = useState('')
-const [customerPhone, setCustomerPhone] = useState('')
-const [paymentMethod, setPaymentMethod] = useState('Cash')
-const [saleMessage, setSaleMessage] = useState('')
-const [completedSale, setCompletedSale] = useState(null)
+  const [customerPhone, setCustomerPhone] = useState('')
+  const [paymentMethod, setPaymentMethod] = useState('Cash')
+  const [saleMessage, setSaleMessage] = useState('')
+  const [completedSale, setCompletedSale] = useState(null)
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
@@ -84,19 +168,20 @@ const [completedSale, setCompletedSale] = useState(null)
     (total, item) => total + item.sellingPrice * item.quantity,
     0
   )
+
   function handleCompleteSale() {
     if (cart.length === 0) {
       setSaleMessage('Please add products to the cart.')
       return
     }
-  
+
     if (!customerName.trim()) {
       setSaleMessage('Please enter the customer name.')
       return
     }
-  
+
     const saleDate = new Date()
-  
+
     const invoice = {
       invoiceId: `INV-${Date.now()}`,
       shopName: 'Smart Shop',
@@ -108,27 +193,29 @@ const [completedSale, setCompletedSale] = useState(null)
       totalAmount: grandTotal,
       paymentMethod,
     }
-  
+
     setCompletedSale(invoice)
     setSales((prevSales) => [invoice, ...prevSales])
     setSaleMessage('Sale completed successfully!')
-  
+
     setCart([])
     setCustomerName('')
     setCustomerPhone('')
     setPaymentMethod('Cash')
   }
-  return (
-    <div className="staff-billing"
-    style={{ backgroundImage:`url(${groceryBanner})`}}>
 
+  return (
+    <div
+      className="staff-billing"
+      style={{
+        backgroundImage: `linear-gradient(rgba(12, 28, 20, 0.55), rgba(12, 28, 20, 0.62)), url(${groceryBanner})`,
+      }}
+    >
       <header className="staff-billing__header">
-        
         <h1>Create a new customer bill</h1>
       </header>
 
       <div className="staff-billing__content">
-
         {/* Product Catalogue */}
         <section className="staff-billing__catalogue">
           <h2>Product Catalogue</h2>
@@ -184,23 +271,23 @@ const [completedSale, setCompletedSale] = useState(null)
         <section className="staff-billing__cart">
           <h2>Shopping Cart</h2>
           <div className="staff-billing__customer-details">
-  <h3>Customer Details</h3>
+            <h3>Customer Details</h3>
 
-  <input
-    type="text"
-    placeholder="Customer Name *"
-    value={customerName}
-    onChange={(event) => setCustomerName(event.target.value)}
-    required
-  />
+            <input
+              type="text"
+              placeholder="Customer Name *"
+              value={customerName}
+              onChange={(event) => setCustomerName(event.target.value)}
+              required
+            />
 
-  <input
-    type="tel"
-    placeholder="Phone Number (Optional)"
-    value={customerPhone}
-    onChange={(event) => setCustomerPhone(event.target.value)}
-  />
-</div>
+            <input
+              type="tel"
+              placeholder="Phone Number (Optional)"
+              value={customerPhone}
+              onChange={(event) => setCustomerPhone(event.target.value)}
+            />
+          </div>
 
           {cart.length === 0 ? (
             <p>Your cart is empty.</p>
@@ -240,99 +327,51 @@ const [completedSale, setCompletedSale] = useState(null)
               </div>
             ))
           )}
-            <div className="staff-billing__payment">
-  <h3>Payment Method</h3>
 
-  <select
-    value={paymentMethod}
-    onChange={(event) => setPaymentMethod(event.target.value)}
-  >
-    <option value="Cash">Cash</option>
-    <option value="UPI">UPI</option>
-    <option value="Card">Card</option>
-  </select>
-</div>
+          <div className="staff-billing__payment">
+            <h3>Payment Method</h3>
+
+            <select
+              value={paymentMethod}
+              onChange={(event) => setPaymentMethod(event.target.value)}
+            >
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+
           <div className="staff-billing__total">
             <h3>Grand Total: ₹{grandTotal.toFixed(2)}</h3>
           </div>
+
           <button
-  type="button"
-  className="staff-billing__complete-btn"
-  onClick={handleCompleteSale}
->
-  Complete Sale
-</button>
+            type="button"
+            className="staff-billing__complete-btn"
+            onClick={handleCompleteSale}
+          >
+            Complete Sale
+          </button>
 
-{saleMessage && (
-  <p className="staff-billing__message">
-    {saleMessage}
-  </p>
-)}
+          {saleMessage && (
+            <div className="staff-billing__sale-result">
+              <p className="staff-billing__message">{saleMessage}</p>
+
+              {completedSale && (
+                <button
+                  type="button"
+                  className="staff-billing__download-btn"
+                  onClick={() => downloadInvoicePdf(completedSale)}
+                >
+                  Download Invoice
+                </button>
+              )}
+            </div>
+          )}
         </section>
-
       </div>
-      {completedSale && (
-  <section className="staff-billing__invoice">
-    <h2>Invoice</h2>
-
-    <div>
-      <h3>{completedSale.shopName}</h3>
-      <p>Invoice ID: {completedSale.invoiceId}</p>
-      <p>Date: {completedSale.date}</p>
-      <p>Time: {completedSale.time}</p>
     </div>
-
-    <hr />
-
-    <h3>Customer Details</h3>
-    <p>Name: {completedSale.customerName}</p>
-    <p>
-      Phone: {completedSale.customerPhone || 'Not provided'}
-    </p>
-
-    <hr />
-
-    <h3>Purchased Items</h3>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Product</th>
-          <th>Quantity</th>
-          <th>Price</th>
-          <th>Total</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {completedSale.items.map((item) => (
-          <tr key={item.id}>
-            <td>{item.name}</td>
-            <td>{item.quantity}</td>
-            <td>₹{item.sellingPrice}</td>
-            <td>₹{item.sellingPrice * item.quantity}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-
-    <h3>Total Amount: ₹{completedSale.totalAmount.toFixed(2)}</h3>
-
-    <p>Payment Method: {completedSale.paymentMethod}</p>
-
-    <button
-      type="button"
-      onClick={() => window.print()}
-    >
-      Print / Download Invoice
-    </button>
-  </section>
-)}
-    </div>
-    
   )
-  
-     
-  }
+}
 
 export default StaffBillingPage

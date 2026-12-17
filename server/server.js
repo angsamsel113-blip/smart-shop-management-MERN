@@ -5,14 +5,17 @@ const connectDB = require('./config/db')
 const productRoutes = require('./routes/productRoutes')
 const inventoryRoutes = require('./routes/inventoryRoutes')
 const saleRoutes = require('./routes/saleRoutes')
+const categoryRoutes = require('./routes/categoryRoutes')
+const authRoutes = require('./routes/authRoutes')
 
 const app = express()
 
 app.use(express.json())
 app.use('/api/products', productRoutes)
 app.use('/api/inventory', inventoryRoutes)
-
 app.use('/api/sales', saleRoutes)
+app.use('/api/categories', categoryRoutes)
+app.use('/api/auth',authRoutes)
 
 
 const PORT = 5000

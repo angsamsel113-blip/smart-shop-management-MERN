@@ -268,7 +268,8 @@ const getStaffSales = async (req, res) => {
     }
 }
 
-// 4. Get Individual Sale
+
+          // 4. Get Individual Sale
 const getSaleById = async (req, res) => {
     try {
         const { id } = req.params
@@ -286,6 +287,17 @@ const getSaleById = async (req, res) => {
             return res.status(404).json({
                 success: false,
                 message: 'Sale not found'
+            })
+        }
+
+        // Staff can only access their own sales
+        if (
+            req.user.role === 'staff' &&
+            sale.staff?.toString() !== req.user.id
+        ) {
+            return res.status(403).json({
+                success: false,
+                message: 'You do not have permission to view this sale'
             })
         }
 

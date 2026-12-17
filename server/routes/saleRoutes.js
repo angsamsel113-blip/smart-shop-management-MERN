@@ -7,12 +7,20 @@ const {
     getSaleById
 } = require('../controllers/saleController')
 
+const { protect, authorize } = require('../middleware/authMiddleware')
+
 const router = express.Router()
 
-router.post('/', createSale)
-router.get('/',getAllSales)
-router.get('/staff',getStaffSales)
+// Owner and Staff can create sales
+router.post('/', protect, authorize('owner', 'staff'), createSale)
 
-router.get('/:id', getSaleById)
+// Owner only
+router.get('/', protect, authorize('owner'), getAllSales)
+
+// Staff only
+router.get('/staff', protect, authorize('staff'), getStaffSales)
+
+// Individual Sale
+router.get('/:id', protect, getSaleById)
 
 module.exports = router

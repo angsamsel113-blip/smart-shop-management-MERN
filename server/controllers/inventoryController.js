@@ -1,6 +1,7 @@
 const mongoose = require('mongoose')
 const Product = require('../models/Product')
 const Batch = require('../models/Batch')
+const StockActivity = require('../models/StockActivity')
 
 const isValidObjectId = (id) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -98,6 +99,9 @@ const addStock = async (req, res) => {
                 message: 'Product not found'
             })
         }
+        const hasPreviousBatch = await Batch.exists({
+            product: productId
+        }).session(session)
 
         const [batch] = await Batch.create([{
             product: productId,
@@ -120,6 +124,11 @@ const addStock = async (req, res) => {
                 message: 'Product not found'
             })
         }
+        await StockActivity.create([{
+            product: productId,
+            activity: hasPreviousBatch ? 'Stock Increased' : 'Newly Added',
+            quantity
+        }], { session })
 
         await session.commitTransaction()
 
@@ -309,6 +318,11 @@ const writeOffExpiredStock = async (req, res) => {
                 message: 'Product stock is lower than the write-off quantity'
             })
         }
+        await StockActivity.create([{
+            product: batch.product,
+            activity: 'Stock Decreased',
+            quantity
+        }], { session })
 
         await session.commitTransaction()
 

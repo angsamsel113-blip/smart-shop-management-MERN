@@ -7,7 +7,7 @@ const inventoryRoutes = require('./routes/inventoryRoutes')
 const saleRoutes = require('./routes/saleRoutes')
 const categoryRoutes = require('./routes/categoryRoutes')
 const authRoutes = require('./routes/authRoutes')
-
+const dashboardRoutes = require('./routes/dashboardRoutes')
 const app = express()
 
 app.use(express.json())
@@ -16,7 +16,7 @@ app.use('/api/inventory', inventoryRoutes)
 app.use('/api/sales', saleRoutes)
 app.use('/api/categories', categoryRoutes)
 app.use('/api/auth',authRoutes)
-
+app.use('/api/dashboard', dashboardRoutes)
 
 const PORT = 5000
 

@@ -2,6 +2,7 @@ const mongoose = require('mongoose')
 const Product = require('../models/Product')
 const Batch = require('../models/Batch')
 const Sale = require('../models/Sales')
+const StockActivity = require('../models/StockActivity')
 
 const isValidObjectId = (id) => {
     return (
@@ -162,6 +163,11 @@ const createSale = async (req, res) => {
             if (updatedProduct.modifiedCount !== 1) {
                 throw new Error('Product stock changed. Please try again.')
             }
+            await StockActivity.create([{
+                product: productId,
+                activity: 'Sold',
+                quantity
+            }], { session })
 
             const sellingPrice = product.sellingPrice
             const lineTotal = roundMoney(sellingPrice * quantity)

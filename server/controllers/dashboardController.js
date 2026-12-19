@@ -102,8 +102,81 @@ const getDashboardSummary = async (req, res) => {
         })
     }
 }
+const getWeeklySales = async (req, res) => {
+    try {
+        const today = new Date()
+
+        const startOfWeek = new Date(today)
+        const day = today.getDay()
+
+        const difference = day === 0 ? 6 : day - 1
+
+        startOfWeek.setDate(today.getDate() - difference)
+        startOfWeek.setHours(0, 0, 0, 0)
+
+        const endOfWeek = new Date(startOfWeek)
+        endOfWeek.setDate(startOfWeek.getDate() + 7)
+
+        const sales = await Sale.aggregate([
+            {
+                $match: {
+                    saleDate: {
+                        $gte: startOfWeek,
+                        $lt: endOfWeek
+                    }
+                }
+            },
+            {
+                $group: {
+                    _id: {
+                        $dateToString: {
+                            format: '%Y-%m-%d',
+                            date: '$saleDate'
+                        }
+                    },
+                    totalSales: { $sum: '$totalAmount' }
+                }
+            },
+            {
+                $sort: { _id: 1 }
+            }
+        ])
+
+        const weeklySales = []
+
+        for (let i = 0; i < 7; i++) {
+            const date = new Date(startOfWeek)
+            date.setDate(startOfWeek.getDate() + i)
+
+            const dateString = date.toISOString().split('T')[0]
+
+            const existingSale = sales.find(
+                sale => sale._id === dateString
+            )
+
+            weeklySales.push({
+                date: dateString,
+                day: date.toLocaleDateString('en-US', {
+                    weekday: 'short'
+                }),
+                totalSales: existingSale ? existingSale.totalSales : 0
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            weeklySales
+        })
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        })
+    }
+}
 
 module.exports = {
     getRecentStockActivities,
-    getDashboardSummary
+    getDashboardSummary,
+    getWeeklySales
 }

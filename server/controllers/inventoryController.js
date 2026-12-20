@@ -2,6 +2,7 @@ const mongoose = require('mongoose')
 const Product = require('../models/Product')
 const Batch = require('../models/Batch')
 const StockActivity = require('../models/StockActivity')
+const { isLowStock, getAvailableStock } = require('../utils/stockUtils')
 
 const isValidObjectId = (id) => {
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -190,6 +191,53 @@ const getInventory = async (req, res) => {
         })
     }
 }
+const getLowStockProducts = async (req, res) => {
+    try {
+        const products = await Product.find().sort({ createdAt: 1 })
+        const batches = await Batch.find()
+
+        const batchesByProduct = new Map()
+
+        batches.forEach((batch) => {
+            const key = String(batch.product)
+            const productBatches = batchesByProduct.get(key) || []
+
+            productBatches.push(batch)
+            batchesByProduct.set(key, productBatches)
+        })
+
+        const lowStockProducts = products
+            .filter((product) => {
+                const productBatches =
+                    batchesByProduct.get(String(product._id)) || []
+
+                return isLowStock(product, productBatches)
+            })
+            .map((product) => {
+                const productBatches =
+                    batchesByProduct.get(String(product._id)) || []
+
+                return {
+                    ...withBatches(product, productBatches),
+                    availableStock: getAvailableStock(
+                        product,
+                        productBatches
+                    )
+                }
+            })
+
+        return res.status(200).json({
+            success: true,
+            count: lowStockProducts.length,
+            data: lowStockProducts
+        })
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: 'Failed to fetch low stock products'
+        })
+    }
+}
 
 const getProductBatches = async (req, res) => {
     try {
@@ -363,6 +411,7 @@ const writeOffExpiredStock = async (req, res) => {
 module.exports = {
     addStock,
     getInventory,
+    getLowStockProducts,
     getProductBatches,
     writeOffExpiredStock
 }

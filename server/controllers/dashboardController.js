@@ -1,6 +1,8 @@
 const StockActivity = require('../models/StockActivity')
 const Sale = require('../models/Sales')
 const Batch = require('../models/Batch')
+const Product = require('../models/Product')
+const { isLowStock, getAvailableStock } = require('../utils/stockUtils')
 
 const getRecentStockActivities = async (req, res) => {
     try {
@@ -174,9 +176,59 @@ const getWeeklySales = async (req, res) => {
         })
     }
 }
+const getLowStockPreview = async (req, res) => {
+    try {
+        const products = await Product.find().sort({ createdAt: 1 })
+        const batches = await Batch.find()
+
+        const batchesByProduct = new Map()
+
+        batches.forEach((batch) => {
+            const key = String(batch.product)
+            const productBatches = batchesByProduct.get(key) || []
+
+            productBatches.push(batch)
+            batchesByProduct.set(key, productBatches)
+        })
+
+        const lowStockProducts = products
+            .filter((product) => {
+                const productBatches =
+                    batchesByProduct.get(String(product._id)) || []
+
+                return isLowStock(product, productBatches)
+            })
+            .slice(0, 5)
+            .map((product) => {
+                const productBatches =
+                    batchesByProduct.get(String(product._id)) || []
+
+                return {
+                    ...product.toObject(),
+                    availableStock: getAvailableStock(
+                        product,
+                        productBatches
+                    )
+                }
+            })
+
+        res.status(200).json({
+            success: true,
+            count: lowStockProducts.length,
+            data: lowStockProducts
+        })
+    } catch (error) {
+        
+        res.status(500).json({
+            success: false,
+            message: 'Failed to fetch low stock preview'
+        })
+    }
+}
 
 module.exports = {
     getRecentStockActivities,
     getDashboardSummary,
-    getWeeklySales
+    getWeeklySales,
+    getLowStockPreview
 }

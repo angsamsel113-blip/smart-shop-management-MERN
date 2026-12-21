@@ -225,10 +225,73 @@ const getLowStockPreview = async (req, res) => {
         })
     }
 }
+const getStaffDashboard = async (req, res) => {
+    try {
+        const today = new Date()
+
+        const startOfDay = new Date(today)
+        startOfDay.setHours(0, 0, 0, 0)
+
+        const endOfDay = new Date(startOfDay)
+        endOfDay.setDate(endOfDay.getDate() + 1)
+
+        const [todaySales, recentTransactions] = await Promise.all([
+            Sale.find({
+                staff: req.user.id,
+                saleDate: {
+                    $gte: startOfDay,
+                    $lt: endOfDay
+                }
+            }),
+
+            Sale.find({
+                staff: req.user.id
+            })
+                .sort({ saleDate: -1 })
+                .limit(5)
+                .select('invoiceId customerName totalAmount saleDate')
+        ])
+
+        const totalSales = todaySales.reduce(
+            (total, sale) => total + sale.totalAmount,
+            0
+        )
+
+        const billsCompleted = todaySales.length
+
+        const itemsSold = todaySales.reduce(
+            (total, sale) => {
+                return total + sale.items.reduce(
+                    (itemTotal, item) => itemTotal + item.quantity,
+                    0
+                )
+            },
+            0
+        )
+
+        res.status(200).json({
+            success: true,
+            dashboard: {
+                todaySales: totalSales,
+                billsCompleted,
+                itemsSold,
+                recentTransactions
+            }
+        })
+    } catch (error) {
+        console.error('Staff Dashboard Error:', error)
+
+        res.status(500).json({
+            success: false,
+            message: 'Failed to fetch staff dashboard data'
+        })
+    }
+}
 
 module.exports = {
     getRecentStockActivities,
     getDashboardSummary,
     getWeeklySales,
-    getLowStockPreview
+    getLowStockPreview,
+    getStaffDashboard
 }
